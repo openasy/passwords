@@ -9,6 +9,8 @@
     "members": "Members",
     "signIn": "Sign-in",
     "apiTokens": "API tokens",
+    "auditLog": "Audit log",
+    "backups": "Backups",
     "account": "Account"
   },
   "common": {
@@ -304,6 +306,10 @@
     "signinDetail": "Identity providers and how people sign in.",
     "tokens": "API tokens",
     "tokensDetail": "Tokens for scripts, each with one role and an expiry.",
+    "audit-log": "Audit log",
+    "audit-logDetail": "Who did what, and what was refused.",
+    "backups": "Backups",
+    "backupsDetail": "Copies of this product's database, and how to restore one.",
     "signOut": "Sign out",
     "adminsOnly": "Only for admins",
     "askAnAdmin": "Ask an admin of Passwords if you need this."

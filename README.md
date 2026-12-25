@@ -196,6 +196,8 @@ leavers; `openasy-kek` encrypts sign-in secrets in it (ADR 0021): keep it apart 
 | `PASSWORDS_IDENTITY_TOKEN_FILE` | `/run/secrets/identity-token` | An Identity API token with the viewer role, or `PASSWORDS_IDENTITY_TOKEN` |
 | `PASSWORDS_LEAK_CHECK` | `true` | `false`: Health does not look leaked passwords up (see below) |
 | `OPENASY_PRODUCTS` | | The install's other OpenAsy products, for the product switcher. Give every product the same value |
+| `OPENASY_BACKUP_DIR` | `backups/` next to the database | Where the encrypted copies of the database go, one a day and one before each upgrade. Better on another disk; [how to restore one](https://github.com/openasy/auth#backups) |
+| `OPENASY_BACKUP_KEEP` | `7,4,12` | How many daily, weekly and monthly copies to keep, or `off` |
 | `PASSWORDS_SECRETS_KEY_FILE` | `/run/secrets/openasy-kek` | 32-byte key-encryption key |
 | `PASSWORDS_DB` | `/data/passwords.db` | SQLite file (WAL), on the `/data` volume |
 | `PASSWORDS_METRICS_PORT` | | Serve `/metrics` on this port only (ADR 0026) |

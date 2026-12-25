@@ -22,8 +22,33 @@ import {
   type Column,
   type ProductId,
 } from "@openasy/ui";
-import { AccountSettings, AuthGate, MembersSettings, SignInSettings, TokensSettings, useAccountMenu, useAuth, useInstallBrand } from "@openasy/auth/react";
-import { FolderLock, HeartPulse, History, KeyRound, LogIn, LogOut, RefreshCw, Server, UserMinus, UserRound, Users } from "lucide-react";
+import {
+  AccountSettings,
+  AuditLog,
+  AuthGate,
+  BackupsSettings,
+  MembersSettings,
+  SignInSettings,
+  TokensSettings,
+  useAccountMenu,
+  useAuth,
+  useInstallBrand,
+} from "@openasy/auth/react";
+import {
+  DatabaseBackup,
+  FolderLock,
+  HeartPulse,
+  History,
+  KeyRound,
+  LogIn,
+  LogOut,
+  RefreshCw,
+  ScrollText,
+  Server,
+  UserMinus,
+  UserRound,
+  Users,
+} from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ActivityPage } from "./Activity.tsx";
 import { api, MfaSetupRequired, Unauthorized, type Call, type ConfigFile, type ProductLink, type Summary, type SyncResult, type Vault } from "./api.ts";
@@ -33,7 +58,7 @@ import { LeaversPage } from "./Leavers.tsx";
 import { VaultProvider } from "./Unlock.tsx";
 import { VaultsPage } from "./Vaults.tsx";
 
-const PAGES = ["vaults", "health", "leavers", "activity", "server", "account", "members", "signin", "tokens"] as const;
+const PAGES = ["vaults", "health", "leavers", "activity", "server", "account", "members", "signin", "tokens", "audit-log", "backups"] as const;
 type Page = (typeof PAGES)[number];
 /** The first path segments that are pages of this UI, for followLinks. */
 export const PATHS = [...PAGES];
@@ -264,7 +289,7 @@ function ServerPage({ call }: { call: Call }) {
 // ---------------------------------------------------------------- Shell
 
 /** Account, Members, Sign-in and API tokens: the screens come from @openasy/auth. */
-function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" }) {
+function SettingsPage({ page }: { page: "account" | "members" | "signin" | "tokens" | "audit-log" | "backups" }) {
   const t = useT();
   const { signOut, can } = useAuth();
   if (page !== "account" && !can("admin")) return <EmptyState title={t("settings.adminsOnly")}>{t("settings.askAnAdmin")}</EmptyState>;
@@ -281,7 +306,19 @@ function SettingsPage({ page }: { page: "account" | "members" | "signin" | "toke
           )
         }
       />
-      {page === "account" ? <AccountSettings /> : page === "members" ? <MembersSettings /> : page === "signin" ? <SignInSettings /> : <TokensSettings />}
+      {page === "account" ? (
+        <AccountSettings />
+      ) : page === "members" ? (
+        <MembersSettings />
+      ) : page === "signin" ? (
+        <SignInSettings />
+      ) : page === "tokens" ? (
+        <TokensSettings />
+      ) : page === "audit-log" ? (
+        <AuditLog />
+      ) : (
+        <BackupsSettings />
+      )}
     </>
   );
 }
@@ -322,6 +359,8 @@ function Product({ about }: { about: Colophon }) {
           { id: "members", label: msg("nav.members"), icon: Users },
           { id: "signin", label: msg("nav.signIn"), icon: LogIn },
           { id: "tokens", label: msg("nav.apiTokens"), icon: KeyRound },
+          { id: "audit-log", label: msg("nav.auditLog"), icon: ScrollText },
+          { id: "backups", label: msg("nav.backups"), icon: DatabaseBackup },
         ]
       : []),
     { id: "account", label: msg("nav.account"), icon: UserRound },
