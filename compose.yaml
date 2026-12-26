@@ -12,7 +12,7 @@
 services:
   vaultwarden:
     # Pin the exact version you run; Passwords is built against Vaultwarden 1.37.4.
-    image: vaultwarden/server:1.37.4
+    image: vaultwarden/server:1.38.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:8081:80" # the Bitwarden apps and the web vault; put your TLS proxy in front, at VAULTWARDEN_DOMAIN
